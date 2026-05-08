@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLEMATE - ร้านรองเท้า</title>
+
+  <!-- โหลด Tailwind CSS จาก CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- โหลดฟอนต์ภาษาไทย -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* กำหนดฟอนต์หลัก */
+    body { font-family: 'Sarabun', sans-serif; }
+    h1, h2, h3, nav { font-family: 'Kanit', sans-serif; }
+
+    /* Animation เมื่อ hover การ์ดสินค้า */
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    /* ซ่อน Mobile Menu บน Desktop */
+    @media (min-width: 768px) {
+      #mobile-menu { display: none !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
+
+      <!-- โลโก้ -->
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-sm">S</div>
+        <span class="font-bold text-xl">SOLE<span class="text-orange-500">MATE</span></span>
+      </a>
+
+      <!-- เมนู Desktop -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-sm font-medium text-gray-700 hover:text-orange-500 transition">หน้าแรก</a>
+
+        <!-- Dropdown เมนูสินค้า -->
+        <div class="relative group">
+          <button class="text-sm font-medium text-gray-700 hover:text-orange-500 transition flex items-center gap-1">
+            สินค้า
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <!-- Dropdown Content — ปรากฏเมื่อ hover -->
+          <div class="absolute top-8 left-0 w-48 bg-white border border-gray-100 rounded-xl shadow-xl
+                      opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <a href="products.html" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-t-xl">รองเท้าผู้ชาย</a>
+            <a href="products.html" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-600">รองเท้าผู้หญิง</a>
+            <a href="products.html" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-600">รองเท้าเด็ก</a>
+            <a href="products.html" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-b-xl">รองเท้ากีฬา</a>
+          </div>
+        </div>
+
+        <a href="contact.html" class="text-sm font-medium text-gray-700 hover:text-orange-500 transition">ติดต่อ</a>
+      </div>
+
+      <!-- ไอคอนตะกร้าและ Hamburger -->
+      <div class="flex items-center gap-3">
+        <!-- ตะกร้าสินค้า -->
+        <a href="cart.html" class="relative p-2 rounded-full hover:bg-gray-100 transition">
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <!-- จำนวนสินค้าในตะกร้า -->
+          <span class="absolute -top-1 -right-1 w-4 h-4 bg-orange-500 text-white text-[10px] rounded-full flex items-center justify-center font-bold">3</span>
+        </a>
+
+        <!-- ปุ่ม Hamburger (มือถือ) -->
+        <button type="button" aria-label="Open menu" class="md:hidden p-2 rounded-full hover:bg-gray-100" onclick="toggleMenu()">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu — ซ่อนโดยค่าเริ่มต้น -->
+    <div id="mobile-menu" class="hidden border-t border-gray-100 px-4 pb-4 bg-white">
+      <div class="flex flex-col gap-1 pt-2">
+        <a href="index.html"    class="py-2 px-3 rounded-lg text-sm font-medium hover:bg-orange-50 hover:text-orange-600">หน้าแรก</a>
+        <a href="products.html" class="py-2 px-3 rounded-lg text-sm font-medium hover:bg-orange-50 hover:text-orange-600">รองเท้าผู้ชาย</a>
+        <a href="products.html" class="py-2 px-3 rounded-lg text-sm font-medium hover:bg-orange-50 hover:text-orange-600">รองเท้าผู้หญิง</a>
+        <a href="products.html" class="py-2 px-3 rounded-lg text-sm font-medium hover:bg-orange-50 hover:text-orange-600">รองเท้ากีฬา</a>
+        <a href="contact.html"  class="py-2 px-3 rounded-lg text-sm font-medium hover:bg-orange-50 hover:text-orange-600">ติดต่อ</a>
+      </div>
+    </div>
+  </nav>
+  <!-- ==================== END NAVBAR ==================== -->
+
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-16 md:py-24
+                flex flex-col md:flex-row items-center gap-10">
+      <!-- ข้อความ -->
+      <div class="flex-1 text-center md:text-left">
+        <span class="inline-block bg-orange-500 text-white text-xs font-semibold
+                     px-3 py-1 rounded-full mb-4 uppercase tracking-wider">
+          New Collection 2025
+        </span>
+        <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">
+          ก้าวทุกย่าง<br>
+          <span class="text-orange-400">อย่างมีสไตล์</span>
+        </h1>
+        <p class="text-gray-300 text-base md:text-lg mb-8 max-w-md mx-auto md:mx-0">
+          รองเท้าคุณภาพพรีเมียม ราคาที่เข้าถึงได้ ส่งฟรีทั่วไทยเมื่อซื้อครบ 1,000 บาท
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+          <a href="products.html"
+             class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-full font-semibold text-sm transition">
+            ดูสินค้าทั้งหมด
+          </a>
+          <button class="border border-white/30 text-white hover:bg-white/10 px-8 py-3 rounded-full font-semibold text-sm transition">
+            โปรโมชันพิเศษ
+          </button>
+        </div>
+      </div>
+      <!-- รูปภาพ (แทนด้วย placeholder) -->
+      <div class="flex-1 flex justify-center">
+        <div class="w-64 h-64 bg-orange-500/20 rounded-full flex items-center justify-center">
+          <span class="text-8xl">👟</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== END HERO ==================== -->
+
+
+  <!-- ==================== CATEGORY CARDS ==================== -->
+  <section class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-xl font-bold text-center mb-2">หมวดหมู่สินค้า</h2>
+    <p class="text-gray-500 text-sm text-center mb-8">เลือกสไตล์ที่ใช่สำหรับคุณ</p>
+
+    <!-- Grid 2 คอลัมน์ บนมือถือ / 4 คอลัมน์ บน Desktop -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <a href="products.html" class="bg-orange-50 rounded-2xl p-5 text-center hover:bg-orange-100 transition card-hover">
+        <div class="text-3xl mb-2">👟</div>
+        <p class="font-semibold text-sm">รองเท้าผู้ชาย</p>
+        <p class="text-xs text-gray-500 mt-1">120+ รายการ</p>
+      </a>
+      <a href="products.html" class="bg-pink-50 rounded-2xl p-5 text-center hover:bg-pink-100 transition card-hover">
+        <div class="text-3xl mb-2">👠</div>
+        <p class="font-semibold text-sm">รองเท้าผู้หญิง</p>
+        <p class="text-xs text-gray-500 mt-1">200+ รายการ</p>
+      </a>
+      <a href="products.html" class="bg-blue-50 rounded-2xl p-5 text-center hover:bg-blue-100 transition card-hover">
+        <div class="text-3xl mb-2">👞</div>
+        <p class="font-semibold text-sm">รองเท้าเด็ก</p>
+        <p class="text-xs text-gray-500 mt-1">80+ รายการ</p>
+      </a>
+      <a href="products.html" class="bg-green-50 rounded-2xl p-5 text-center hover:bg-green-100 transition card-hover">
+        <div class="text-3xl mb-2">🏃</div>
+        <p class="font-semibold text-sm">รองเท้ากีฬา</p>
+        <p class="text-xs text-gray-500 mt-1">95+ รายการ</p>
+      </a>
+    </div>
+  </section>
+  <!-- ==================== END CATEGORIES ==================== -->
+
+
+  <!-- ==================== PRODUCT CARDS ==================== -->
+  <section class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-xl font-bold">สินค้าแนะนำ</h2>
+      <a href="products.html" class="text-orange-500 text-sm font-medium hover:underline">ดูทั้งหมด →</a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+
+      <!-- การ์ดสินค้า 1 -->
+      <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden card-hover">
+        <!-- รูปสินค้า -->
+        <div class="bg-gray-50 h-44 flex items-center justify-center relative">
+          <span class="absolute top-3 left-3 bg-red-500 text-white text-xs px-2 py-0.5 rounded font-bold">SALE</span>
+          <span class="text-6xl">👟</span>
+        </div>
+        <!-- ข้อมูลสินค้า -->
+        <div class="p-3">
+          <span class="bg-orange-50 text-orange-500 text-xs px-2 py-0.5 rounded-full font-medium">Sneaker</span>
+          <p class="font-semibold text-sm mt-2">Urban Runner Pro</p>
+          <p class="text-xs text-gray-400 mb-2">รองเท้าวิ่งลำลอง</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-orange-500 font-bold">฿1,290</span>
+              <span class="text-gray-400 text-xs line-through ml-1">฿1,690</span>
+            </div>
+            <!-- ปุ่มเพิ่มในตะกร้า -->
+            <button type="button" onclick="addToCart()" title="Add to Cart" class="w-8 h-8 bg-orange-500 hover:bg-orange-600 rounded-full flex items-center justify-center transition">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- การ์ดสินค้า 2 (ทำซ้ำแบบนี้สำหรับสินค้าอื่น ๆ) -->
+      <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden card-hover">
+        <div class="bg-pink-50 h-44 flex items-center justify-center">
+          <span class="text-6xl">👠</span>
+        </div>
+        <div class="p-3">
+          <span class="bg-pink-50 text-pink-500 text-xs px-2 py-0.5 rounded-full font-medium">Heels</span>
+          <p class="font-semibold text-sm mt-2">Bloom Stiletto</p>
+          <p class="text-xs text-gray-400 mb-2">รองเท้าส้นสูง 3 นิ้ว</p>
+          <div class="flex items-center justify-between">
+            <span class="text-orange-500 font-bold">฿1,890</span>
+            <button type="button" onclick="addToCart()" title="Add to Cart" class="w-8 h-8 bg-orange-500 hover:bg-orange-600 rounded-full flex items-center justify-center transition">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- การ์ดสินค้า 3 -->
+      <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden card-hover">
+        <div class="bg-blue-50 h-44 flex items-center justify-center relative">
+          <span class="absolute top-3 left-3 bg-blue-500 text-white text-xs px-2 py-0.5 rounded font-bold">NEW</span>
+          <span class="text-6xl">🥾</span>
+        </div>
+        <div class="p-3">
+          <span class="bg-blue-50 text-blue-500 text-xs px-2 py-0.5 rounded-full font-medium">Sport</span>
+          <p class="font-semibold text-sm mt-2">Speed Force X</p>
+          <p class="text-xs text-gray-400 mb-2">รองเท้ากีฬาเอนกประสงค์</p>
+          <div class="flex items-center justify-between">
+            <span class="text-orange-500 font-bold">฿2,490</span>
+            <button type="button" onclick="addToCart()" title="Add to Cart" class="w-8 h-8 bg-orange-500 hover:bg-orange-600 rounded-full flex items-center justify-center transition">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- การ์ดสินค้า 4 -->
+      <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden card-hover">
+        <div class="bg-amber-50 h-44 flex items-center justify-center">
+          <span class="text-6xl">👞</span>
+        </div>
+        <div class="p-3">
+          <span class="bg-amber-50 text-amber-600 text-xs px-2 py-0.5 rounded-full font-medium">Casual</span>
+          <p class="font-semibold text-sm mt-2">Desert Loafer</p>
+          <p class="text-xs text-gray-400 mb-2">รองเท้าหนังลำลอง</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-orange-500 font-bold">฿1,590</span>
+              <span class="text-gray-400 text-xs line-through ml-1">฿1,990</span>
+            </div>
+            <button type="button" onclick="addToCart()" title="Add to Cart" class="w-8 h-8 bg-orange-500 hover:bg-orange-600 rounded-full flex items-center justify-center transition">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- ==================== END PRODUCTS ==================== -->
+
+
+  <!-- ==================== MODAL / PROMO BANNER ==================== -->
+  <section class="bg-gray-50 py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="bg-gradient-to-r from-orange-500 to-orange-600 rounded-3xl p-8 md:p-12
+                  flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-white text-center md:text-left">
+          <p class="text-orange-100 text-sm mb-1">โปรโมชันพิเศษประจำเดือน</p>
+          <h3 class="text-2xl md:text-3xl font-bold">ลด 30% ทุกรายการ</h3>
+          <p class="text-orange-100 text-sm mt-2">
+            ใช้โค้ด
+            <span class="bg-white/20 px-2 py-0.5 rounded font-mono font-bold">SOLE30</span>
+            ที่หน้าชำระเงิน
+          </p>
+        </div>
+        <button class="bg-white text-orange-500 font-bold px-8 py-3 rounded-full text-sm hover:bg-orange-50 transition whitespace-nowrap">
+          รับส่วนลดทันที
+        </button>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== END PROMO ==================== -->
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-gray-900 text-gray-400 py-10 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-xs">S</div>
+          <span class="text-white font-bold text-lg">SOLE<span class="text-orange-500">MATE</span></span>
+        </div>
+        <p class="text-sm leading-relaxed">รองเท้าคุณภาพพรีเมียม ครบทุกสไตล์ ราคาที่เข้าถึงได้</p>
+      </div>
+      <div>
+        <p class="text-white font-semibold text-sm mb-3">สินค้า</p>
+        <div class="flex flex-col gap-2 text-sm">
+          <a href="products.html" class="hover:text-orange-400 transition">รองเท้าผู้ชาย</a>
+          <a href="products.html" class="hover:text-orange-400 transition">รองเท้าผู้หญิง</a>
+          <a href="products.html" class="hover:text-orange-400 transition">รองเท้าเด็ก</a>
+          <a href="products.html" class="hover:text-orange-400 transition">รองเท้ากีฬา</a>
+        </div>
+      </div>
+      <div>
+        <p class="text-white font-semibold text-sm mb-3">บริการ</p>
+        <div class="flex flex-col gap-2 text-sm">
+          <a href="#" class="hover:text-orange-400 transition">ติดตามคำสั่งซื้อ</a>
+          <a href="#" class="hover:text-orange-400 transition">นโยบายคืนสินค้า</a>
+          <a href="#" class="hover:text-orange-400 transition">ช่วยเหลือ</a>
+        </div>
+      </div>
+      <div>
+        <p class="text-white font-semibold text-sm mb-3">ติดต่อเรา</p>
+        <div class="flex flex-col gap-2 text-sm">
+          <p>📞 02-xxx-xxxx</p>
+          <p>📧 hello@solemate.th</p>
+          <p>📍 กรุงเทพมหานคร</p>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6 text-center text-xs">
+      <p>© 2025 SOLEMATE. สงวนลิขสิทธิ์ทุกประการ</p>
+    </div>
+  </footer>
+  <!-- ==================== END FOOTER ==================== -->
+
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // เปิด/ปิด Mobile Menu
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // เพิ่มสินค้าในตะกร้า (ตัวอย่างพื้นฐาน)
+    let cartCount = 3;
+    function addToCart() {
+      cartCount++;
+      // อัพเดตป้ายตะกร้า
+      document.querySelector('.cart-count').textContent = cartCount;
+      alert('เพิ่มสินค้าในตะกร้าแล้ว!');
+    }
+  </script>
+
+</body>
+</html>
